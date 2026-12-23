@@ -1,9 +1,13 @@
 name: Deploy iAODE Pages
 
+# The site has three parts: the front page (site/), and two apps from the branch `frontend`:
+# the dataset browser (/iAODE/datasets/) and the Continuity Explorer (/iAODE/explorer/).
+
 on:
   pull_request:
     paths:
       - 'site/**'
+      - 'scripts/assemble_site.py'
       - 'scripts/check_pages_metadata.py'
       - '.github/workflows/pages.yml'
   push:
@@ -11,8 +15,10 @@ on:
       - main
     paths:
       - 'site/**'
+      - 'scripts/assemble_site.py'
       - 'scripts/check_pages_metadata.py'
       - '.github/workflows/pages.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,16 +32,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: frontend
+          path: apps
+          sparse-checkout: |
+            datasetsui
+            sc-continuity-explorer
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - run: python scripts/check_pages_metadata.py site/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            apps/datasetsui/package-lock.json
+            apps/sc-continuity-explorer/package-lock.json
+      - name: Build the dataset browser
+        working-directory: apps/datasetsui
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Build the Continuity Explorer
+        working-directory: apps/sc-continuity-explorer
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Assemble and check the site
+        run: |
+          python scripts/assemble_site.py apps/datasetsui/out apps/sc-continuity-explorer/out _site
+          python scripts/check_pages_metadata.py _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -8,13 +8,15 @@
 
 [![PyPI](https://img.shields.io/pypi/v/iaode.svg)](https://pypi.org/project/iaode/) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![PyTorch >=1.10](https://img.shields.io/badge/PyTorch-%3E=1.10-EE4C2C?logo=pytorch)](https://pytorch.org/) [![Tests](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml/badge.svg)](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18453103.svg)](https://doi.org/10.5281/zenodo.18453103)
 
-> **Interactive Tools:** The dataset browser and continuity explorer have moved to [**SCPortal**](https://peterponyu.github.io/scportal/) — a unified single-cell data portal with expanded datasets, LAIOR benchmarks, and more. The [project page](https://peterponyu.github.io/iAODE/) provides project documentation and links to both tools.
+> **Interactive tools:** the [data set browser](https://peterponyu.github.io/iAODE/datasets/) and the [continuity explorer](https://peterponyu.github.io/iAODE/explorer/) with its 320 simulated trajectories are part of the [project page](https://peterponyu.github.io/iAODE/). [SCPortal](https://peterponyu.github.io/scportal/) lists the same data sets and metrics together with those of the other benchmark sites.
 
 ## Public Pages and local application surfaces
 
-`site/` is the public GitHub Pages landing at the canonical URL
-`https://peterponyu.github.io/iAODE/`. It provides project documentation and
-reproducible entry points only. No `/iAODE/frontend/` Pages route is supported.
+The public pages are served at `https://peterponyu.github.io/iAODE/`. The start
+page is `site/`; the data set browser and the continuity explorer are built from
+the branch `frontend`. `scripts/assemble_site.py` puts the three together and
+stops if an internal link or a data file is missing. No `/iAODE/frontend/` Pages
+route is supported.
 
 `frontend/` and `api/static/` are local application assets for the training UI.
 They remain local so model training and data handling are performed in the

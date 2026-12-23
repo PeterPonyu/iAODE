@@ -9,8 +9,11 @@ required = [
     'property="og:url" content="https://peterponyu.github.io/iAODE/"',
     'name="description"',
     'Dataset Browser',
+    'href="/iAODE/datasets/"',
+    'href="/iAODE/statistics/"',
     'https://peterponyu.github.io/scportal/datasets/',
     'Continuity Explorer',
+    'href="/iAODE/explorer/explorer/"',
     'https://peterponyu.github.io/scportal/explorer/',
 ]
 missing = [token for token in required if token not in html]
