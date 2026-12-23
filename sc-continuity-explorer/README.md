@@ -1,60 +1,32 @@
-# iAODE Continuity Explorer
+# Continuity Explorer
 
-An interactive web application for analyzing trajectory structures and continuity metrics across dimensionality reduction methods in single-cell analysis.
+Makes <https://peterponyu.github.io/iAODE/explorer/>: 320 simulated data sets with a known continuity, 16 shapes at
+20 levels, 500 cells each.
 
-## Overview
+```bash
+npm run build      # writes out/, needs Node 22 or later and no packages
+```
 
-The iAODE Continuity Explorer allows researchers to investigate how embedding methods (PCA, UMAP) impact trajectory continuity. It provides visualization and quantitative metrics to compare structural preservation across various trajectory types and continuity parameters.
+| File | What it does |
+|---|---|
+| `public/data/` | the runs as they were simulated: seven files with PCA and UMAP maps, pseudotime, cell types, six metrics and settings |
+| `compact.mjs` | makes small files from them: one per shape and map, one JSON file per run, and `metrics.csv` |
+| `build.mjs` | writes the page and copies the data |
+| `src/runs.js` | reads the small files and draws a run; the start page uses it too |
+| `src/explorer.js`, `src/explorer.css` | the explorer itself |
 
-This tool supports the [iAODE package](https://github.com/PeterPonyu/iAODE) by illustrating the effects of dimensionality reduction on trajectory inference and cellular dynamics.
+`compact.mjs` also turns the maps. PCA and UMAP leave the direction of their axes open, so every map is rotated, and mirrored
+where needed, onto the map of the next level. Distances inside a map keep their proportions. The comment at the top of the
+file explains the format.
 
-## Features
+The saved runs are served unchanged at `explorer/data/manifest.json`, `explorer/data/metadata/` and `explorer/data/chunks/`.
+Keep these addresses: the earlier version of the site reads the same files.
 
-### Trajectory Types
-- **Linear**: Developmental progressions.
-- **Branching**: Cell fate decisions and differentiation points.
-- **Cyclic**: Periodic processes such as cell cycles.
-- **Discrete**: Distinct cell type clusters.
+The address keeps the selection, for example
+`explorer/?a=clusters-fork-8@0.158&b=ring-3@0.93&map=umap&colour=type&metric=anisotropy`.
 
-### Embedding Methods
-- **PCA**: Linear dimensionality reduction.
-- **UMAP**: Manifold learning (global structure preservation).
+## Metrics
 
-### Analysis Capabilities
-The tool visualizes how continuity parameters influence:
-- Trajectory smoothness and connectivity.
-- Neighborhood preservation (Local vs. Global).
-- Clustering quality.
-
-### Interface
-- Visualization of embedding results.
-- Quantitative continuity scores.
-- Side-by-side method comparison.
-- Pre-computed embeddings for efficient data loading.
-
-## Technology Stack
-
-- **Framework**: Next.js 15 (App Router)
-- **UI Library**: React 19
-- **Styling**: Tailwind CSS v4
-- **Visualization**: Recharts
-- **Language**: TypeScript
-
-## Usage
-
-### Exploration Workflow
-1. **Select Trajectory**: Choose a topology (linear, branching, cyclic, or discrete).
-2. **Select Method**: Choose an embedding technique (PCA or UMAP).
-3. **Adjust Parameters**: Use the slider to modify continuity parameters.
-4. **Analyze**: Observe changes in the visualization and review the calculated metrics.
-
-### Metrics Definitions
-- **Local Preservation**: Measures k-NN consistency between the original and embedded space.
-- **Global Structure**: assessed via Distance Correlation (Spearman ρ).
-- **Trajectory Coherence**: Evaluates pseudotime consistency along paths.
-- **Cluster Separation**: Measured using Silhouette scores and the Davies-Bouldin index.
-
-## Contact
-
-- **Issues**: [GitHub Issues](https://github.com/PeterPonyu/iAODE/issues)
-- **Email**: fuzeyu99@126.com
+`LSE.py` at the top of this branch computes them from the variances along the principal axes of a run: spectral decay,
+anisotropy, participation ratio, trajectory directionality, manifold dimensionality and noise resilience. All lie between
+0 and 1, and higher means closer to one clean path. The page explains each of them.

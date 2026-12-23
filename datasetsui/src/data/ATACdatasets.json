@@ -1715,7 +1715,7 @@
     "title": "Chemical-based external stimulation reprograms BJs into FiNs (scATAC-seq)",
     "gseAccession": "GSE206767",
     "dataFileName": "GSE206767_filtered_peak_bc_matrix.h5",
-    "organism": "Mouse",
+    "organism": "Human",
     "source": "BJ Fibroblast cells and FiN induced neuron cells",
     "platform": "Illumina NovaSeq 6000"
   },
@@ -2975,7 +2975,7 @@
     "title": "Single cell ATAC sequencing data of neuroblastoma infiltrated bone marrow",
     "gseAccession": "GSE216175",
     "dataFileName": "GSE216175_filtered_peak_bc_matrix.h5",
-    "organism": "Mouse",
+    "organism": "Human",
     "source": "bone marrow",
     "platform": "Illumina NovaSeq 6000"
   },
