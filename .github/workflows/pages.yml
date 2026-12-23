@@ -1,7 +1,7 @@
 name: Deploy iAODE Pages
 
-# The site has three parts: the front page (site/), and two apps from the branch `frontend`:
-# the dataset browser (/iAODE/datasets/) and the Continuity Explorer (/iAODE/explorer/).
+# The site has three parts: the start page and the style sheets (site/), and two parts from the branch `frontend`:
+# the dataset browser with the statistics (/iAODE/datasets/, /iAODE/statistics/) and the Continuity Explorer (/iAODE/explorer/).
 
 on:
   pull_request:
@@ -36,6 +36,7 @@ jobs:
         with:
           ref: frontend
           path: apps
+          # the files at the top of the branch come along, among them shell.mjs, which both parts use
           sparse-checkout: |
             datasetsui
             sc-continuity-explorer
@@ -44,21 +45,30 @@ jobs:
           python-version: '3.x'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: |
-            apps/datasetsui/package-lock.json
-            apps/sc-continuity-explorer/package-lock.json
+          node-version: '22'
       - name: Build the dataset browser
         working-directory: apps/datasetsui
-        run: npm ci --no-audit --no-fund && npm run build
+        run: npm run build
       - name: Build the Continuity Explorer
         working-directory: apps/sc-continuity-explorer
-        run: npm ci --no-audit --no-fund && npm run build
+        run: npm run build
       - name: Assemble and check the site
         run: |
           python scripts/assemble_site.py apps/datasetsui/out apps/sc-continuity-explorer/out _site
           python scripts/check_pages_metadata.py _site/index.html
+      - name: Get the earlier version of the site (December 2026)
+        uses: actions/checkout@v4
+        with:
+          ref: earlier-site
+          path: earlier-site
+          persist-credentials: false
+
+      - name: Put it under earlier/
+        # the simulated runs are the same as in the present version, so the branch leaves them out
+        run: |
+          rm -rf earlier-site/.git && mv earlier-site _site/earlier
+          cp -r _site/explorer/data/chunks _site/earlier/explorer/data/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

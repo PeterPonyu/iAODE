@@ -13,7 +13,7 @@ required = [
     'href="/iAODE/statistics/"',
     'https://peterponyu.github.io/scportal/datasets/',
     'Continuity Explorer',
-    'href="/iAODE/explorer/explorer/"',
+    'href="/iAODE/explorer/"',
     'https://peterponyu.github.io/scportal/explorer/',
 ]
 missing = [token for token in required if token not in html]

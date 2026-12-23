@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://peterponyu.github.io/">
-    <img src="https://peterponyu.github.io/assets/badges/iAODE.svg" width="64" alt="ZF Lab · iAODE">
+    <img src="https://peterponyu.github.io/assets/badges/iAODE.svg" width="64" alt="iAODE">
   </a>
 </div>
 
@@ -8,19 +8,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/iaode.svg)](https://pypi.org/project/iaode/) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![PyTorch >=1.10](https://img.shields.io/badge/PyTorch-%3E=1.10-EE4C2C?logo=pytorch)](https://pytorch.org/) [![Tests](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml/badge.svg)](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18453103.svg)](https://doi.org/10.5281/zenodo.18453103)
 
-> **Interactive tools:** the [data set browser](https://peterponyu.github.io/iAODE/datasets/) and the [continuity explorer](https://peterponyu.github.io/iAODE/explorer/) with its 320 simulated trajectories are part of the [project page](https://peterponyu.github.io/iAODE/). [SCPortal](https://peterponyu.github.io/scportal/) lists the same data sets and metrics together with those of the other benchmark sites.
-
-## Public Pages and local application surfaces
-
-The public pages are served at `https://peterponyu.github.io/iAODE/`. The start
-page is `site/`; the data set browser and the continuity explorer are built from
-the branch `frontend`. `scripts/assemble_site.py` puts the three together and
-stops if an internal link or a data file is missing. No `/iAODE/frontend/` Pages
-route is supported.
-
-`frontend/` and `api/static/` are local application assets for the training UI.
-They remain local so model training and data handling are performed in the
-user's environment rather than on the public Pages site.
+**[Website](https://peterponyu.github.io/iAODE/)**: move a slider through 320 simulated data sets of known continuity ([Continuity Explorer](https://peterponyu.github.io/iAODE/explorer/)), or look up the 113 public studies of the article ([Dataset Browser](https://peterponyu.github.io/iAODE/datasets/), [statistics](https://peterponyu.github.io/iAODE/statistics/)). [SCPortal](https://peterponyu.github.io/scportal/) lists the same data sets and metrics together with those of the other benchmark sites.
 
 **iAODE** (Interpretable Accessibility ODE VAE) is a lightweight deep learning framework centered on single-cell ATAC-seq (scATAC-seq) data. It integrates a Variational Autoencoder (VAE) with a Neural ODE and an interpretable bottleneck to support:
 
@@ -606,6 +594,12 @@ If you use iAODE in your research, please cite:
   url     = {https://doi.org/10.1038/s42003-026-09768-8}
 }
 ```
+
+---
+
+## Website
+
+The start page and the style sheets are in `site/`. The Dataset Browser, the statistics and the Continuity Explorer are built from the branch [`frontend`](https://github.com/PeterPonyu/iAODE/tree/frontend). `scripts/assemble_site.py` puts the parts together and stops if a link or a data file is missing, and the workflow `pages.yml` publishes the result. The training interface in `frontend/` and `api/static/` is separate: it runs on your own computer, next to your data.
 
 ---
 
