@@ -8,8 +8,15 @@ import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { SimulationResult, EmbeddingMethod, ColorByOption } from '@/types/simulation';
 import { getEmbedding } from '@/lib/dataUtils';
+import { useTheme } from '@/lib/theme';
 
 const Plot = dynamic(() => import('react-plotly.js'), { ssr: false });
+
+// Plotly draws its own text and grid, so both need a colour for each theme.
+const PLOT_COLORS = {
+  light: { text: '#374151', grid: '#e5e7eb', edge: 'rgba(0,0,0,0.1)' },
+  dark: { text: '#cbd5e1', grid: '#334155', edge: 'rgba(255,255,255,0.25)' },
+};
 
 type EmbeddingPlotProps = {
   simulation: SimulationResult;
@@ -19,6 +26,8 @@ type EmbeddingPlotProps = {
 
 export function EmbeddingPlot({ simulation, embeddingMethod, colorBy }: EmbeddingPlotProps) {
   const embedding = getEmbedding(simulation, embeddingMethod);
+  const { theme } = useTheme();
+  const colors = PLOT_COLORS[theme];
 
   const { data, layout } = useMemo(() => {
     if (!embedding || embedding.length === 0) {
@@ -106,24 +115,27 @@ export function EmbeddingPlot({ simulation, embeddingMethod, colorBy }: Embeddin
         colorscale: markerColorscale,
         showscale: showscale,
         colorbar: colorbar,
-        line: { width: 0.5, color: 'rgba(0,0,0,0.1)' },
+        line: { width: 0.5, color: colors.edge },
       },
       text: colorValues.map((v, i) => `Cell ${i}: ${v}`),
       hovertemplate: '<b>%{text}</b><br>X: %{x:.2f}<br>Y: %{y:.2f}<extra></extra>',
     };
 
     const plotLayout = {
+      font: { color: colors.text },
       title: {
         text: `${embeddingMethod.toUpperCase()} - ${simulation.parameters.trajectory_type} (continuity: ${simulation.parameters.continuity.toFixed(2)})`,
       },
       xaxis: { 
         title: { text: 'Component 1' }, 
         showgrid: true, 
+        gridcolor: colors.grid,
         zeroline: false 
       },
       yaxis: { 
         title: { text: 'Component 2' }, 
         showgrid: true, 
+        gridcolor: colors.grid,
         zeroline: false 
       },
       height: 600,
@@ -138,7 +150,7 @@ export function EmbeddingPlot({ simulation, embeddingMethod, colorBy }: Embeddin
     };
 
     return { data: [trace], layout: plotLayout };
-  }, [embedding, embeddingMethod, colorBy, simulation]);
+  }, [embedding, embeddingMethod, colorBy, simulation, colors]);
 
   const config = {
     responsive: true,

@@ -35,7 +35,7 @@ export default function HomePage() {
           />
           <FeatureCard
             title="Embedding Methods"
-            description="Visualize with PCA, UMAP, and t-SNE dimensionality reduction"
+            description="See each simulation as a PCA or a UMAP map"
           />
           <FeatureCard
             title="Continuity Analysis"

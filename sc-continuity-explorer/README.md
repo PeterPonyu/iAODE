@@ -4,7 +4,7 @@ An interactive web application for analyzing trajectory structures and continuit
 
 ## Overview
 
-The iAODE Continuity Explorer allows researchers to investigate how embedding methods (PCA, UMAP, t-SNE) impact trajectory continuity. It provides visualization and quantitative metrics to compare structural preservation across various trajectory types and continuity parameters.
+The iAODE Continuity Explorer allows researchers to investigate how embedding methods (PCA, UMAP) impact trajectory continuity. It provides visualization and quantitative metrics to compare structural preservation across various trajectory types and continuity parameters.
 
 This tool supports the [iAODE package](https://github.com/PeterPonyu/iAODE) by illustrating the effects of dimensionality reduction on trajectory inference and cellular dynamics.
 
@@ -19,7 +19,6 @@ This tool supports the [iAODE package](https://github.com/PeterPonyu/iAODE) by i
 ### Embedding Methods
 - **PCA**: Linear dimensionality reduction.
 - **UMAP**: Manifold learning (global structure preservation).
-- **t-SNE**: Stochastic neighbor embedding (local structure preservation).
 
 ### Analysis Capabilities
 The tool visualizes how continuity parameters influence:
@@ -45,7 +44,7 @@ The tool visualizes how continuity parameters influence:
 
 ### Exploration Workflow
 1. **Select Trajectory**: Choose a topology (linear, branching, cyclic, or discrete).
-2. **Select Method**: Choose an embedding technique (PCA, UMAP, or t-SNE).
+2. **Select Method**: Choose an embedding technique (PCA or UMAP).
 3. **Adjust Parameters**: Use the slider to modify continuity parameters.
 4. **Analyze**: Observe changes in the visualization and review the calculated metrics.
 
