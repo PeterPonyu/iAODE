@@ -16,7 +16,7 @@ const tile = (key) => {
   b.innerHTML = `<canvas aria-hidden="true"></canvas>${n ? `<span aria-hidden="true">${n[0]}</span>` : ''}`; b.onclick = () => choose(s); small.set(s, { b, canvas: b.firstChild }); return b;
 };
 const group = (text, range, tiles) => { const g = document.createElement('div'); g.innerHTML = `<b>${text} <span>${range}</span></b>`; g.append(...tiles); pick.append(g); }, gap = () => document.createElement('span');
-group('Clusters that join', '0 to 1', [8, 10, 12].flatMap((k) => ['line', 'fork', 'ring'].map((t) => tile(`clusters-${t}-${k}`))));
+group('Merging clusters', '0 to 1', [8, 10, 12].flatMap((k) => ['line', 'fork', 'ring'].map((t) => tile(`clusters-${t}-${k}`))));
 group('Paths', '0.85 to 0.99', [2, 3, 4].flatMap((k) => [k === 2 ? tile('line') : gap(), tile(`branches-${k}`), tile(`ring-${k}`)]));
 
 /* ---- the six metrics */

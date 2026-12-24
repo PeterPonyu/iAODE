@@ -8,7 +8,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/iaode.svg)](https://pypi.org/project/iaode/) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![PyTorch >=1.10](https://img.shields.io/badge/PyTorch-%3E=1.10-EE4C2C?logo=pytorch)](https://pytorch.org/) [![Tests](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml/badge.svg)](https://github.com/PeterPonyu/iAODE/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18453103.svg)](https://doi.org/10.5281/zenodo.18453103)
 
-**[Website](https://peterponyu.github.io/iAODE/)**: move a slider through 320 simulated data sets of known continuity ([Continuity Explorer](https://peterponyu.github.io/iAODE/explorer/)), or look up the 113 public studies of the article ([Dataset Browser](https://peterponyu.github.io/iAODE/datasets/), [statistics](https://peterponyu.github.io/iAODE/statistics/)). [SCPortal](https://peterponyu.github.io/scportal/) lists the same data sets and metrics together with those of the other benchmark sites.
+**[Website](https://peterponyu.github.io/iAODE/)**: [Continuity Explorer](https://peterponyu.github.io/iAODE/explorer/) with 320 simulated trajectories, [Dataset Browser](https://peterponyu.github.io/iAODE/datasets/) with 113 public studies, and [collection statistics](https://peterponyu.github.io/iAODE/statistics/).
 
 **iAODE** (Interpretable Accessibility ODE VAE) is a lightweight deep learning framework centered on single-cell ATAC-seq (scATAC-seq) data. It integrates a Variational Autoencoder (VAE) with a Neural ODE and an interpretable bottleneck to support:
 
