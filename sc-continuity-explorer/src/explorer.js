@@ -10,7 +10,7 @@ let c = colours(bench), hover = null;
 
 /* ---- one run: a map with its shape, its continuity and its file */
 const narrow = matchMedia('(max-width:560px)').matches;           // two selects side by side have room for the short names only
-const options = [['Clusters that join, 0 to 1', 0], ['Paths, 0.85 to 0.99', 1]].map(([name, g]) => `<optgroup label="${name}">${d.shapes.filter((s) => group(s) === g).map((s) => `<option value="${s.key}">${narrow ? s.name.replace(' to a ', ', ') : s.name}</option>`).join('')}</optgroup>`).join('');
+const options = [['Merging clusters, 0 to 1', 0], ['Paths, 0.85 to 0.99', 1]].map(([name, g]) => `<optgroup label="${name}">${d.shapes.filter((s) => group(s) === g).map((s) => `<option value="${s.key}">${narrow ? s.name.replace(' to a ', ', ') : s.name}</option>`).join('')}</optgroup>`).join('');
 function add(key, level, slot = [0, 1, 2, 3].find((i) => !state.runs.some((r) => r.slot === i))) {
   const L = LETTERS[slot], el = make(`<article class="run" style="${tone(L)}" aria-label="Run ${L}">
     <div class="run-head"><b class="disc">${L}</b><select class="f-select" aria-label="Shape of run ${L}">${options}</select><button type="button" class="shut" aria-label="Remove run ${L}"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
@@ -137,7 +137,7 @@ function tell(s, l, canvas) {
   const t = $('#sheet>.tip'), box = $('#sheet').getBoundingClientRect(), b = canvas.getBoundingClientRect(), cols = columns(), w = b.width / cols.length; t.hidden = false;
   t.innerHTML = `<b>${s.name}</b>, ${s.continuity[l].toFixed(3)}<br>${NAMES[state.metric]} ${s.metrics[state.metric][l].toFixed(2)}`; const u = b.left - box.left + (cols.indexOf(l) + .5) * w - t.offsetWidth / 2; t.style.left = `${Math.max(0, Math.min(box.width - t.offsetWidth, u))}px`; t.style.top = `${b.bottom - box.top + 6}px`;
 }
-const said = (l) => { const r = state.active; $('#said').innerHTML = `Run ${r.L} is now “${r.s.name}” at ${r.s.continuity[l ?? Math.round(r.want)].toFixed(3)}. <a class="f-link" href="#bench">Up to the maps</a>`; };
+const said = (l) => { const r = state.active; $('#said').innerHTML = `Run ${r.L}: ${r.s.name} at ${r.s.continuity[l ?? Math.round(r.want)].toFixed(3)}. <a class="f-link" href="#bench">Up to the maps</a>`; };
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 function drawSheet(only) {
   if (!seen) return; const cols = columns(), css = getComputedStyle($('#sheet')), ramp = ['--m0', '--m1', '--m2'].map((n) => hex(css.getPropertyValue(n).trim()));

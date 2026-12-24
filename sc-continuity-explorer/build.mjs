@@ -31,9 +31,9 @@ const chunks = Array.from({ length: manifest.total_chunks }, (_, i) => `chunks/c
 fs.writeFileSync(path.join(OUT, 'index.html'), page({
   path: 'explorer/', section: 'explorer/', image: 'explorer', styles: ['explorer/explorer.css'], scripts: ['explorer/explorer.js'],
   title: 'Continuity Explorer: 320 simulated trajectories | iAODE',
-  description: 'Compare up to four of 320 simulated single-cell data sets with a known continuity: PCA and UMAP maps, pseudotime, cell types and six metrics. Download any run.',
+  description: '320 simulated single-cell data sets, from separate clusters to continuous paths: PCA and UMAP maps, pseudotime, cell types, six metrics and downloads.',
   main: `<div class="f-wrap" data-kind="simulated">
-<div class="top"><h1>Continuity Explorer</h1><p>${runs} simulated data sets of ${CELLS} cells, each with a known continuity. Put up to four side by side, move their sliders, and see what the six metrics make of them.</p></div>
+<div class="top"><h1>Continuity Explorer</h1><p>${runs} simulated data sets of ${CELLS} cells, from separate clusters to continuous paths. Compare up to four side by side with six metrics.</p></div>
 <section class="f-stage bench" id="bench" data-n="2" aria-label="Runs side by side">
 <div class="tools">
 <div class="f-seg" role="group" aria-label="Map"><button type="button" data-map="pca" aria-pressed="true">PCA</button><button type="button" data-map="umap" aria-pressed="false">UMAP</button></div>
@@ -48,31 +48,31 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
 <table class="values"><caption class="sr">The six metrics of the runs on display</caption><thead><tr></tr></thead><tbody>${METRICS.map(([name, about], i) => `<tr><th scope="row"><button type="button" data-metric="${i}" data-about="${about}">${name}</button></th></tr>`).join('')}</tbody></table>
 <div class="over"><h2>${METRICS[0][0]}</h2><p id="about">${METRICS[0][1]}</p><div class="has-tip"><canvas role="img" aria-label="The chosen metric at all 20 levels of continuity. The table lists the values of the runs on display, the sheet below those of all runs."></canvas><p class="tip" hidden></p></div></div>
 </div>
-<div class="bench-foot"><p id="apart" hidden>UMAP was computed for every run on its own. Compare the structure of the maps, not positions or distances between them.</p><p id="order" hidden>Branches are numbered in the order in which their cells are stored. The branch numbers written in the files are listed in another order.</p>
-<p>Each dot is a cell. The maps of a shape are turned and scaled so that neighbouring levels match; the bar on a PCA map gives the scale. In the chart, drag a run to another level; grey lines are the other shapes. The address of this page keeps your selection.</p><button type="button" class="f-btn is-quiet" id="copy">Copy the address</button></div>
+<div class="bench-foot"><p id="apart" hidden>UMAP was computed separately for each run; positions are not comparable between maps.</p><p id="order" hidden>Branches are numbered in the order of the stored cells.</p>
+<p>Each dot is a cell. Maps of one shape are aligned between levels; the bar on a PCA map gives the scale. In the chart, drag a run to another level; grey lines are the other shapes.</p><button type="button" class="f-btn is-quiet" id="copy">Copy the address</button></div>
 <noscript><p class="f-note">The explorer needs JavaScript. All runs can be <a href="#files">downloaded below</a>.</p></noscript>
 </section>
 </div>
 <section class="f-section" id="all" data-kind="simulated"><div class="f-wrap">
-<div class="f-two is-even head"><h2>All ${runs} runs</h2><p>Every row is a shape, every column a level of continuity. Click a map, or drag along a row, to open a run in the explorer.</p></div>
+<div class="f-two is-even head"><h2>All ${runs} runs</h2><p>Rows are shapes, columns are levels of continuity. Select a map to open it in the explorer.</p></div>
 <div class="sheet-tools"><label>Show <select class="f-select" id="show"><option value="maps">the maps</option>${METRICS.map(([name], i) => `<option value="${i}">${name.toLowerCase()}</option>`).join('')}</select></label><div class="f-row"><span>Open as run</span><div class="f-seg" id="target" role="group" aria-label="Run that a click changes"></div></div><output id="said"></output></div>
-<div id="sheet"><div data-group="0"><h3>Clusters that join</h3></div><div data-group="1"><h3>Paths</h3></div><p class="tip" hidden></p></div>
+<div id="sheet"><div data-group="0"><h3>Merging clusters</h3></div><div data-group="1"><h3>Paths</h3></div><p class="tip" hidden></p></div>
 </div></section>
 <section class="f-section" id="metrics" data-kind="metrics"><div class="f-wrap">
-<div class="f-two is-even head"><h2>What the six metrics measure</h2><p>All six come from the variances of the cells along the principal axes of the 50-dimensional data. They lie between 0 and 1, and a higher value means that the cells come closer to one clean path of few dimensions.</p></div>
+<div class="f-two is-even head"><h2>Metric definitions</h2><p>All six are computed from the variances along the principal axes of the 50-dimensional data. They lie between 0 and 1; higher values mean a more continuous, low-dimensional path.</p></div>
 <dl class="six">${METRICS.map(([name, about, svg]) => `<div>${svg}<dt>${name}</dt><dd>${about}</dd></div>`).join('\n')}</dl>
-<p class="f-cap">Drawings, not data: the share of the variance along each axis, largest first. The code is in <a class="f-link" href="https://github.com/PeterPonyu/iAODE/blob/frontend/LSE.py">LSE.py</a>.</p>
+<p class="f-cap">Schematics: share of the variance along each axis, largest first. Code: <a class="f-link" href="https://github.com/PeterPonyu/iAODE/blob/frontend/LSE.py">LSE.py</a>.</p>
 </div></section>
 <section class="f-section" id="files" data-kind="simulated"><div class="f-wrap f-two is-even">
-<div class="f-text"><h2>How the runs were made</h2>
-<p>Each run is a cloud of 500 cells in 50 dimensions. On a <b>path</b> (line, branches, ring) the cells follow a curve in the first three dimensions, and the other 47 hold noise with a standard deviation of 1 − continuity.</p>
-<p><b>Clusters</b> start as 8, 10 or 12 separate groups. As continuity rises, the cells leave the centre of their group for their place on a line, a fork or a ring, the noise shrinks, and the groups move together.</p>
-<p>UMAP used 15 neighbours and a minimum distance of 0.1. The random seed is 42 plus the number of the run. The simulator and the settings are in <a href="https://github.com/PeterPonyu/iAODE/tree/frontend">the repository</a>.</p></div>
+<div class="f-text"><h2>Simulation design</h2>
+<p>Each run has 500 cells in 50 dimensions. On a <b>path</b> (line, branches, ring) the cells follow a curve in the first three dimensions, and the other 47 hold noise with a standard deviation of 1 − continuity.</p>
+<p><b>Clusters</b> start as 8, 10 or 12 separate groups. As continuity rises, the cells move from the centre of their group to a position on a line, a fork or a ring, and the noise decreases.</p>
+<p>UMAP used 15 neighbours and a minimum distance of 0.1. Random seed: 42 plus the run number. Simulator and settings: <a href="https://github.com/PeterPonyu/iAODE/tree/frontend">repository</a>.</p></div>
 <div><h2>Files</h2><table class="files-list"><tbody>
 <tr><td>${link('metrics.csv')}</td><td>One line per run: shape, continuity, six metrics</td><td>${mb(bytes('metrics.csv'))}</td></tr>
 <tr><td>${chunks.map((f, i) => link(f, i ? String(i + 1) : 'Part 1')).join(' ')}</td><td>All runs with maps, pseudotime, cell types, metrics and settings, as JSON</td><td>${mb(chunks.reduce((n, f) => n + bytes(f), 0))}</td></tr>
 <tr><td>${link('manifest.json')}</td><td>Settings of the simulation</td><td>${mb(bytes('manifest.json'))}</td></tr></tbody></table>
-<p class="f-text" style="margin-top:14px">A single run can be downloaded under its map. In the branching shapes the fields <code>branch_id</code> and <code>cell_types</code> list the branch numbers in another order than the cells; the order of the cells and their pseudotime tell the branches apart.</p></div>
+<p class="f-text" style="margin-top:14px">Single runs can be downloaded below their maps. In branching shapes, identify branches by cell order and pseudotime; <code>branch_id</code> and <code>cell_types</code> use a different order.</p></div>
 </div></section>`,
 }));
 fs.writeFileSync(path.join(OUT, 'explorer', 'index.html'), moved('explorer/explorer/', 'explorer/', 'Continuity Explorer | iAODE'));

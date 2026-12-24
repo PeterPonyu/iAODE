@@ -1,7 +1,7 @@
 /* Builds the data set browser as plain files:  node build.mjs   (or npm run build)   ->  out/
      out/datasets/index.html            the table of all studies
      out/datasets/<GSE>/index.html      one page per study
-     out/statistics/index.html          what the collection contains
+     out/statistics/index.html          statistics of the collection
      out/datasets/files.json            all files with cells, features and size, for the drawings
    The data are the four files in src/data/ as they are; nothing is rounded, renamed or left out on the way. */
 import fs from 'node:fs';
@@ -54,9 +54,9 @@ write('datasets/index.html', page({
   main: `<div class="f-wrap" data-kind="data">
 <div class="f-two intro">
   <div class="f-text"><h1>Dataset Browser</h1>
-    <p class="f-lead">The public data collected for the iAODE article: ${of('ATAC', studies).length} scATAC-seq studies with ${of('ATAC').length} files and ${of('RNA', studies).length} scRNA-seq studies with ${of('RNA').length} files, all from NCBI GEO.</p>
-    <p>Every file is a filtered matrix of Cell Ranger in the 10x h5 format, peaks by cells for ATAC and genes by cells for RNA. Open a study for its files, their cells and their GEO records.</p>
-    <p><a href="${BASE}statistics/">What the collection contains</a>, in five charts.</p></div>
+    <p class="f-lead">Public data of the iAODE benchmark: ${of('ATAC', studies).length} scATAC-seq studies with ${of('ATAC').length} files and ${of('RNA', studies).length} scRNA-seq studies with ${of('RNA').length} files from NCBI GEO.</p>
+    <p>Each file is a filtered Cell Ranger matrix in 10x h5 format: peaks by cells for ATAC, genes by cells for RNA.</p>
+    <p><a href="${BASE}statistics/">Collection statistics</a></p></div>
   <well-plate site="iaode"></well-plate>
 </div>
 <h2 class="sr">All studies</h2>
@@ -73,7 +73,7 @@ write('datasets/index.html', page({
 <tbody>
 ${rows}
 </tbody></table></div>
-<p id="none" class="f-lead" hidden>No study fits. <button type="button" class="f-link clear">Clear all filters</button></p>
+<p id="none" class="f-lead" hidden>No match. <button type="button" class="f-link clear">Clear all filters</button></p>
 </div>
 <div class="f-section"></div>`,
 }));

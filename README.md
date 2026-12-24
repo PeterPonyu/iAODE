@@ -10,8 +10,8 @@ This branch holds two parts of <https://peterponyu.github.io/iAODE/> and the dat
 
 | Folder | What it makes |
 |---|---|
-| [`datasetsui/`](datasetsui) | the [Dataset Browser](https://peterponyu.github.io/iAODE/datasets/) with 113 public studies, and the [statistics](https://peterponyu.github.io/iAODE/statistics/) of the collection |
-| [`sc-continuity-explorer/`](sc-continuity-explorer) | the [Continuity Explorer](https://peterponyu.github.io/iAODE/explorer/) with 320 simulated data sets of known continuity |
+| [`datasetsui/`](datasetsui) | the [Dataset Browser](https://peterponyu.github.io/iAODE/datasets/) with 113 public studies, and the [collection statistics](https://peterponyu.github.io/iAODE/statistics/) |
+| [`sc-continuity-explorer/`](sc-continuity-explorer) | the [Continuity Explorer](https://peterponyu.github.io/iAODE/explorer/) with 320 simulated trajectories |
 | [`shell.mjs`](shell.mjs) | head, header and foot of every page in both parts |
 
 The Python package, the start page and the style sheets are on the branch [`main`](https://github.com/PeterPonyu/iAODE).
