@@ -1,0 +1,110 @@
+/* What only the iAODE site needs, on top of family.css (the look shared by the single-cell sites; do not edit that file here). */
+:root{
+  /* pseudotime, early to late: the same three hues as teal, blue and violet of the family, getting steadily darker (lighter on a dark page) */
+  --t0:#34cbb7;--t1:#09acba;--t2:#0083cf;--t3:#2154d8;--t4:#4925b8;--t5:#4a0284;
+  /* cell types, in this order along the path; neighbours stay apart for colour-blind readers */
+  --c0:#2262d6;--c1:#e0591a;--c2:#0a9488;--c3:#8443c9;--c4:#c28400;--c5:#bf2560;
+  /* up to four runs next to each other, and the letter on each colour */
+  --run-a:#0a9488;--run-b:#a01c4e;--run-c:#2262d6;--run-d:#c28400;--on-a:#0f141b;--on-b:#fff;--on-c:#fff;--on-d:#0f141b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --t0:#007467;--t1:#04848f;--t2:#168dd9;--t3:#6b98f8;--t4:#b0a7ff;--t5:#e1c7ff;
+  --c0:#4a8cf2;--c1:#f0702c;--c2:#17a594;--c3:#a06ee8;--c4:#c98f1c;--c5:#d1438f;
+  --run-a:#0cb7a4;--run-b:#c7206c;--run-c:#4a8cf2;--run-d:#c98f1c;--on-c:#0f141b}}
+:root[data-theme=dark]{
+  --t0:#007467;--t1:#04848f;--t2:#168dd9;--t3:#6b98f8;--t4:#b0a7ff;--t5:#e1c7ff;
+  --c0:#4a8cf2;--c1:#f0702c;--c2:#17a594;--c3:#a06ee8;--c4:#c98f1c;--c5:#d1438f;
+  --run-a:#0cb7a4;--run-b:#c7206c;--run-c:#4a8cf2;--run-d:#c98f1c;--on-c:#0f141b}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ramp{display:inline-block;width:7.5em;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--t0),var(--t1),var(--t2),var(--t3),var(--t4),var(--t5));flex:none}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:.95rem;min-height:1.6em}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i:not(.ramp){width:12px;height:12px;border-radius:50%;flex:none}
+
+/* ---- start page: heading, ways in, slider */
+.open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px clamp(24px,5vw,72px);align-items:end;padding-top:clamp(24px,2.6vw,38px);padding-bottom:clamp(6px,1vw,16px)}
+.open>h1,.open>figure,.open>.after{grid-column:1/-1}
+.open>figure{margin-top:8px}
+.ways{display:grid;grid-template-columns:auto auto;gap:0 18px;font-size:1rem;line-height:1.35}
+.ways>div{display:contents}
+.ways dt{display:flex;align-items:center;gap:9px;font-weight:700;padding:5px 0}
+.ways dt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k)}
+.ways dd{margin:0;padding:5px 0}
+.after{margin-top:6px}
+@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr)}.ways{order:9;justify-content:start}}
+
+/* ---- start page: the slider */
+.glide{--map:clamp(330px,100vh - 506px,450px);--tile:calc((var(--map) + 32px)/6.75);display:grid;grid-template-columns:calc(3*var(--tile) + 12px) minmax(var(--map),1fr) minmax(300px,430px);grid-template-areas:"dial dial dial" "pick map read" "cap cap cap";gap:18px clamp(20px,3vw,46px);margin:0}
+.dial{grid-area:dial;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:0 18px;align-items:center}
+.dial label{font-weight:700;font-size:1.2rem}
+.dial output{font-weight:700;font-size:2.3rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.ends{grid-column:3;display:flex;justify-content:space-between;gap:20px;font-size:.95rem;line-height:1.2}
+.play{display:inline-grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:var(--paper);cursor:pointer}
+.play svg{width:20px;height:20px}
+.play[aria-pressed=true] .go,.play:not([aria-pressed=true]) .stop{display:none}
+.pick{grid-area:pick;display:grid;gap:14px;align-content:space-between;font-size:.95rem;line-height:1.2}
+.pick>div{display:grid;grid-template-columns:repeat(3,var(--tile));gap:6px;align-content:start}
+.pick b{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.pick b span{font-weight:400}
+.pick button{position:relative;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);font:400 13px/1 var(--sans);cursor:pointer}
+.pick button:hover{box-shadow:0 0 0 2px var(--strong)}
+.pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.pick button span{position:absolute;left:4px;top:4px;padding:1px 3px;border-radius:4px;background:var(--paper)}
+.pick canvas{display:block;width:100%;height:100%;border-radius:6px}
+.map{grid-area:map;min-width:0;display:grid;justify-items:center;align-content:start;gap:4px}
+.map-head{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.map-head h2{font-size:1.2rem;letter-spacing:-.01em}
+.map canvas{display:block;width:var(--map);height:var(--map);max-width:100%;aspect-ratio:1;touch-action:pan-y}
+.read{grid-area:read;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;align-content:space-between}
+.read>p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:.95rem;line-height:1.2}
+.metric{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:end;font-size:1rem;line-height:1.15}
+.metric output{font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.metric canvas{grid-column:1/-1;width:100%;height:calc((var(--map) - 92px)/3);display:block;margin-top:4px}
+.glide figcaption{grid-area:cap;margin:0}
+@media(max-width:1060px){.glide{--map:clamp(320px,46vw,450px);--tile:calc((100% - 12px)/3);grid-template-columns:var(--map) minmax(0,1fr);grid-template-areas:"dial dial" "map pick" "read read" "cap cap"}.read{grid-template-columns:repeat(3,minmax(0,1fr))}.metric canvas{height:92px}}
+@media(max-width:720px){
+  .glide{--map:min(100%,440px);grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "dial" "pick" "read" "cap";gap:14px}
+  .map canvas{height:auto}
+  .map-head{align-items:baseline}
+  .dial{grid-template-columns:auto 1fr auto;gap:2px 14px;border-top:0}
+  .dial label{font-size:1.05rem}.dial output{grid-area:1/3;font-size:1.9rem;min-width:0}
+  .dial input,.ends{grid-column:1/-1}
+  .pick b{display:block}.pick b span{display:block}
+  .pick{--tile:calc((50vw - var(--gap) - 40px)/3);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .read{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .metric{font-size:.95rem}.metric canvas{height:64px}}
+@media(max-width:350px){.metric{grid-template-columns:minmax(0,1fr);align-content:end}.ramp{width:4.5em}}
+
+/* ---- start page: data, method, software */
+.swarm{margin:0}
+.swarm canvas{display:block;width:100%;height:300px}
+.swarm figcaption .f-tag{margin-left:10px}
+.head{align-items:baseline;row-gap:8px}
+.f-section{padding-block:clamp(32px,4vw,56px)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li>div{padding:10px 22px 0 0}
+.steps h3{margin-bottom:4px}
+.steps svg{display:block;width:100%;height:auto}
+.steps .l{fill:none;stroke:var(--k);stroke-width:1.6;opacity:.55}
+.steps .b{fill:none;stroke:var(--ink);stroke-width:2}
+.steps .d{fill:var(--k)}
+.steps .k{fill:var(--ink)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps li{display:grid;grid-template-columns:minmax(110px,34%) minmax(0,1fr);gap:18px;align-items:center}.steps li>div{padding:0}}
+.lead-in{margin-top:10px}
+.f-code{margin-top:14px}
+.gives{margin:18px 0 0;font-size:1rem}
+.gives>div{display:grid;grid-template-columns:minmax(10.5em,auto) minmax(0,1fr);gap:2px 16px;padding:8px 0;border-top:1px solid var(--line)}
+.gives dd{margin:0}
+@media(max-width:560px){.gives>div{grid-template-columns:minmax(0,1fr)}.gives dt a{display:inline-block;padding:9px 0}}
+.cite{margin-top:12px;line-height:1.5}
+.bib{position:relative;margin-top:14px}
+.bib .f-code{margin:0;font-size:.9rem;white-space:pre-wrap}
+.bib button{margin-top:10px}
+.links{margin-top:14px;padding:0;list-style:none}
+.links li{padding:5px 0}
+.find{display:flex;gap:10px;margin-top:18px}.find input{padding-left:16px}.find .f-search{flex:1 1 200px}
+/* the little note at a dot of a drawing */
+.swarm,.has-tip{position:relative}
+.tip{position:absolute;z-index:5;width:max-content;max-width:min(340px,100%);padding:9px 13px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:.95rem;line-height:1.35;pointer-events:none}
+.f-page .tip a{color:inherit;font-weight:700;text-underline-offset:.2em;pointer-events:auto}
+.lost{max-width:calc(46em + 2*var(--gap));margin-inline:max(0px,(100vw - var(--wide) - 2*var(--gap))/2)}

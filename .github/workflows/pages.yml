@@ -1,0 +1,75 @@
+name: Deploy iAODE Pages
+
+# The site has three parts: the start page and the style sheets (site/), and two parts from the branch `frontend`:
+# the dataset browser with the statistics (/iAODE/datasets/, /iAODE/statistics/) and the Continuity Explorer (/iAODE/explorer/).
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'scripts/assemble_site.py'
+      - 'scripts/check_pages_metadata.py'
+      - '.github/workflows/pages.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'scripts/assemble_site.py'
+      - 'scripts/check_pages_metadata.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: frontend
+          path: apps
+          # the files at the top of the branch come along, among them shell.mjs, which both parts use
+          sparse-checkout: |
+            datasetsui
+            sc-continuity-explorer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the dataset browser
+        working-directory: apps/datasetsui
+        run: npm run build
+      - name: Build the Continuity Explorer
+        working-directory: apps/sc-continuity-explorer
+        run: npm run build
+      - name: Assemble and check the site
+        run: |
+          python scripts/assemble_site.py apps/datasetsui/out apps/sc-continuity-explorer/out _site
+          python scripts/check_pages_metadata.py _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

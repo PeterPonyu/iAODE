@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iAODE: continuous trajectories in single-cell ATAC-seq and RNA-seq data</title>
+<meta name="description" content="A neural ODE model for single-cell chromatin accessibility and expression, with 320 simulated trajectories, 113 public studies, article and code.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://peterponyu.github.io/iAODE/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iAODE">
+<meta property="og:title" content="iAODE: continuous trajectories in single-cell data">
+<meta property="og:description" content="A neural ODE model for single-cell chromatin accessibility and expression, with simulated trajectories, public studies, article and code.">
+<meta property="og:url" content="https://peterponyu.github.io/iAODE/">
+<meta property="og:image" content="https://peterponyu.github.io/iAODE/assets/og/start.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/iAODE/assets/iaode.svg" type="image/svg+xml">
+<script src="/iAODE/assets/theme.js"></script>
+<link rel="stylesheet" href="/iAODE/assets/family.css">
+<link rel="stylesheet" href="/iAODE/assets/site.css">
+</head>
+<body class="f-page">
+<a class="f-skip" href="#main">Skip to the content</a>
+<header class="f-head"><div class="f-wrap">
+  <a class="f-brand" href="/iAODE/"><img src="/iAODE/assets/iaode.svg" alt="">iAODE</a>
+  <nav class="f-nav" aria-label="Site"><a href="/iAODE/explorer/" data-kind="simulated">Explorer</a><a href="/iAODE/datasets/" data-kind="data">Data sets</a><a href="/iAODE/statistics/" data-kind="data">Statistics</a><a href="#method" data-kind="methods">Method</a><a href="#software" data-kind="code">Software and article</a></nav>
+  <button class="f-theme" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main">
+<div class="f-wrap open" data-kind="simulated">
+  <h1>iAODE: continuous trajectories in single-cell data</h1>
+  <p class="f-lead">A variational autoencoder with a neural ODE for single-cell chromatin accessibility and expression. The slider runs through simulated data sets, from separate clusters to a continuum.</p>
+  <dl class="ways f-text">
+    <div data-kind="code"><dt>Article</dt><dd><a href="https://doi.org/10.1038/s42003-026-09768-8">Communications Biology 9, 507 (2026)</a></dd></div>
+    <div data-kind="code"><dt>Software</dt><dd><code>pip install iaode</code></dd></div>
+    <div data-kind="data"><dt>Data</dt><dd><a href="/iAODE/datasets/">113 public studies, 617 files</a></dd></div>
+  </dl>
+  <p class="f-note" id="lost" role="alert" hidden>The data did not load. Check your connection and <a class="f-link" href="">load the page again</a>.</p>
+  <figure class="f-stage glide" id="glide">
+    <div class="dial">
+      <button class="play" type="button" aria-label="Play from the lowest to the highest continuity" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="go" d="M5 2.5v15l13-7.5z"/><path class="stop" d="M4 3h4.500v14H4zM11.500 3H16v14h-4.500z"/></svg></button>
+      <label for="c">Continuity</label><input id="c" class="f-slider" type="range" min="0" max="19" step="any" value="0"><output for="c">0.000</output>
+      <div class="ends"><span>0: separate clusters</span><span>1: one continuum</span></div>
+    </div>
+    <div class="pick" role="group" aria-label="Shape of the simulated data"></div>
+    <div class="map"><div class="map-head"><h2>8 clusters to a fork</h2><div class="f-seg" role="group" aria-label="Colour of the cells"><button type="button" data-by="time" aria-pressed="true">Pseudotime</button><button type="button" data-by="type" aria-pressed="false">Cell type</button></div></div>
+      <canvas role="img" aria-label="Map of 500 simulated cells"></canvas><div class="key"></div></div>
+    <div class="read"><p><b>Six metrics</b><span>0 to 1, higher is better</span></p></div>
+    <figcaption class="f-cap">Each dot is a cell on a PCA map. Grey lines: other shapes with the same range of continuity. <a class="f-link" href="/iAODE/explorer/#metrics" data-kind="metrics">Metric definitions</a></figcaption>
+  </figure>
+  <noscript><p class="f-note">The slider needs JavaScript. All 320 data sets can be <a class="f-link" href="/iAODE/explorer/#files">downloaded</a> without it.</p></noscript>
+  <p class="f-row after"><a class="f-btn" id="more" href="/iAODE/explorer/">Open the Continuity Explorer</a><span>Up to four data sets side by side, with UMAP maps and downloads.</span></p>
+</div>
+
+<section class="f-section" id="data" data-kind="data"><div class="f-wrap f-two">
+  <div class="f-text">
+    <h2>113 public studies in one format</h2>
+    <p>93 scATAC-seq studies (434 files) and 20 scRNA-seq studies (183 files) from NCBI GEO, as 10x h5 matrices with the number of cells and features, file size and GEO record.</p>
+    <form class="find" action="/iAODE/datasets/" role="search"><div class="f-search"><input type="search" name="q" placeholder="Title or GEO number" aria-label="Search the studies"></div><button class="f-btn">Search</button></form>
+    <p>Filter by species, platform and size in the <a href="/iAODE/datasets/">Dataset Browser</a>, or see the <a href="/iAODE/statistics/">collection statistics</a>.</p>
+    <p class="f-small">On SCPortal: <a href="https://peterponyu.github.io/scportal/datasets/">studies</a> and <a href="https://peterponyu.github.io/scportal/explorer/">simulated trajectories</a>.</p>
+  </div>
+  <figure class="swarm" id="files" data-base="/iAODE/datasets/"><canvas role="img" aria-label="All 617 files by number of cells, in three rows: mouse, human and other species"></canvas><figcaption class="f-cap">All 617 files by number of cells. Select one to open its study. <span class="f-tag" data-kind="simulated"><i class="f-well is-square"></i>ATAC</span> <span class="f-tag" data-kind="data"><i class="f-well"></i>RNA</span></figcaption></figure>
+</div></section>
+
+<section class="f-section" id="method" data-kind="methods"><div class="f-wrap">
+  <div class="f-two is-even head"><h2>Model</h2><p>A variational autoencoder with a neural ODE in its latent space. A weak prior lets the latent dimensions stay correlated, so that cells can line up along paths.</p></div>
+  <figure><ol class="steps">
+      <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="d" opacity="0.14" d="M48 12h10v10h-10zM48 36h10v10h-10zM48 72h10v10h-10zM48 84h10v10h-10zM60 12h10v10h-10zM60 24h10v10h-10zM60 96h10v10h-10zM72 72h10v10h-10zM84 12h10v10h-10zM84 24h10v10h-10zM96 12h10v10h-10zM96 72h10v10h-10zM96 84h10v10h-10zM96 96h10v10h-10zM108 48h10v10h-10zM108 72h10v10h-10zM108 84h10v10h-10zM120 96h10v10h-10zM132 72h10v10h-10zM144 12h10v10h-10zM144 24h10v10h-10zM144 60h10v10h-10zM144 84h10v10h-10zM144 96h10v10h-10zM156 12h10v10h-10zM156 48h10v10h-10zM156 72h10v10h-10zM156 96h10v10h-10zM168 60h10v10h-10zM168 72h10v10h-10zM168 96h10v10h-10z"/><path class="d" opacity="0.38" d="M48 24h10v10h-10zM48 48h10v10h-10zM48 60h10v10h-10zM60 48h10v10h-10zM60 72h10v10h-10zM60 84h10v10h-10zM72 12h10v10h-10zM72 36h10v10h-10zM72 96h10v10h-10zM84 48h10v10h-10zM96 36h10v10h-10zM108 24h10v10h-10zM108 36h10v10h-10zM108 60h10v10h-10zM108 96h10v10h-10zM120 12h10v10h-10zM132 48h10v10h-10zM132 96h10v10h-10zM156 60h10v10h-10zM168 36h10v10h-10zM168 84h10v10h-10z"/><path class="d" opacity="0.66" d="M48 96h10v10h-10zM60 60h10v10h-10zM72 48h10v10h-10zM72 60h10v10h-10zM72 84h10v10h-10zM84 60h10v10h-10zM84 84h10v10h-10zM96 24h10v10h-10zM120 36h10v10h-10zM120 84h10v10h-10zM132 60h10v10h-10zM132 84h10v10h-10zM144 72h10v10h-10zM156 24h10v10h-10zM156 84h10v10h-10z"/><path class="d" opacity="1" d="M60 36h10v10h-10zM72 24h10v10h-10zM84 36h10v10h-10zM84 72h10v10h-10zM84 96h10v10h-10zM96 48h10v10h-10zM96 60h10v10h-10zM108 12h10v10h-10zM120 24h10v10h-10zM120 48h10v10h-10zM120 60h10v10h-10zM120 72h10v10h-10zM132 12h10v10h-10zM132 24h10v10h-10zM132 36h10v10h-10zM144 36h10v10h-10zM144 48h10v10h-10zM156 36h10v10h-10zM168 12h10v10h-10zM168 24h10v10h-10zM168 48h10v10h-10z"/><path class="l" d="M182 60H240"/></svg><div><h3>Counts</h3><p>Peaks by cells for ATAC, genes by cells for RNA. The most variable peaks or genes are kept.</p></div></li>
+      <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="l" d="M0 60C40 60 52 18 96 18"/><path class="l" d="M0 60C40 60 52 40 96 40"/><path class="l" d="M0 60C40 60 52 62 96 62"/><path class="l" d="M0 60C40 60 52 100 96 100"/><circle class="d" cx="104" cy="18" r="7"/><circle class="d" cx="104" cy="40" r="7"/><circle class="d" cx="104" cy="62" r="7"/><path class="b" d="M100 100H176"/><circle class="k" cx="148" cy="100" r="7"/><path class="l" d="M112 18C170 18 180 60 240 60"/><path class="l" d="M112 40C170 40 180 60 240 60"/><path class="l" d="M112 62C170 62 180 60 240 60"/></svg><div><h3>Encoder</h3><p>Gives every cell a position <i>z</i> in the latent space and a time <i>t</i> between 0 and 1.</p></div></li>
+      <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="l" d="M0 60C60 60 110 14 170 14S220 60 240 60"/><path class="l" d="M0 60C60 60 110 37 170 37S220 60 240 60"/><path class="l" d="M0 60C60 60 110 60 170 60S220 60 240 60"/><path class="l" d="M0 60C60 60 110 83 170 83S220 60 240 60"/><path class="l" d="M0 60C60 60 110 106 170 106S220 60 240 60"/><circle class="d" cx="93.2525" cy="33.5615" r="4"/><circle class="d" cx="161.072" cy="14.3335" r="6"/><circle class="d" cx="71.7898" cy="51.2364" r="4"/><circle class="d" cx="135.04" cy="39.392" r="6"/><circle class="d" cx="51.84" cy="60" r="4"/><circle class="d" cx="111.482" cy="60" r="6"/><circle class="d" cx="170" cy="60" r="8"/><circle class="d" cx="85" cy="71.5" r="4"/><circle class="d" cx="148.797" cy="82.0859" r="6"/><circle class="d" cx="104.835" cy="91.121" r="4"/><circle class="d" cx="170" cy="106" r="6"/></svg><div><h3>Neural ODE</h3><p>Learns how cells move, d<i>z</i>/d<i>t</i> = <i>f</i>(<i>z</i>, <i>t</i>), and carries each cell along this flow.</p></div></li>
+      <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="l" d="M0 60C30 60 30 24 56 24"/><path class="l" d="M0 60C30 60 30 48 56 48"/><path class="l" d="M0 60C30 60 30 72 56 72"/><path class="l" d="M0 60C30 60 30 96 56 96"/><path class="l" d="M56 24C90 24 90 48 120 48"/><path class="l" d="M56 24C90 24 90 72 120 72"/><path class="l" d="M56 48C90 48 90 48 120 48"/><path class="l" d="M56 48C90 48 90 72 120 72"/><path class="l" d="M56 72C90 72 90 48 120 48"/><path class="l" d="M56 72C90 72 90 72 120 72"/><path class="l" d="M56 96C90 96 90 48 120 48"/><path class="l" d="M56 96C90 96 90 72 120 72"/><path class="l" d="M120 48C150 48 150 24 184 24"/><path class="l" d="M120 72C150 72 150 24 184 24"/><path class="l" d="M120 48C150 48 150 48 184 48"/><path class="l" d="M120 72C150 72 150 48 184 48"/><path class="l" d="M120 48C150 48 150 72 184 72"/><path class="l" d="M120 72C150 72 150 72 184 72"/><path class="l" d="M120 48C150 48 150 96 184 96"/><path class="l" d="M120 72C150 72 150 96 184 96"/><path class="l" d="M184 24C210 24 210 60 240 60"/><path class="l" d="M184 48C210 48 210 60 240 60"/><path class="l" d="M184 72C210 72 210 60 240 60"/><path class="l" d="M184 96C210 96 210 60 240 60"/><circle class="d" cx="56" cy="24" r="6"/><circle class="d" cx="56" cy="48" r="6"/><circle class="d" cx="56" cy="72" r="6"/><circle class="d" cx="56" cy="96" r="6"/><circle class="k" cx="120" cy="48" r="8"/><circle class="k" cx="120" cy="72" r="8"/><circle class="d" cx="184" cy="24" r="6"/><circle class="d" cx="184" cy="48" r="6"/><circle class="d" cx="184" cy="72" r="6"/><circle class="d" cx="184" cy="96" r="6"/></svg><div><h3>Bottleneck</h3><p>Compresses <i>z</i> to a few interpretable dimensions.</p></div></li>
+      <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="l" d="M0 60H52"/><path class="d" opacity="0.14" d="M58 12h10v10h-10zM58 36h10v10h-10zM58 72h10v10h-10zM58 84h10v10h-10zM70 12h10v10h-10zM70 24h10v10h-10zM70 96h10v10h-10zM82 72h10v10h-10zM94 12h10v10h-10zM94 24h10v10h-10zM106 12h10v10h-10zM106 72h10v10h-10zM106 84h10v10h-10zM106 96h10v10h-10zM118 48h10v10h-10zM118 72h10v10h-10zM118 84h10v10h-10zM130 96h10v10h-10zM142 72h10v10h-10zM154 12h10v10h-10zM154 24h10v10h-10zM154 60h10v10h-10zM154 84h10v10h-10zM154 96h10v10h-10zM166 12h10v10h-10zM166 48h10v10h-10zM166 72h10v10h-10zM166 96h10v10h-10zM178 60h10v10h-10zM178 72h10v10h-10zM178 96h10v10h-10z"/><path class="d" opacity="0.38" d="M58 24h10v10h-10zM58 48h10v10h-10zM58 60h10v10h-10zM70 48h10v10h-10zM70 72h10v10h-10zM70 84h10v10h-10zM82 12h10v10h-10zM82 36h10v10h-10zM82 96h10v10h-10zM94 48h10v10h-10zM106 36h10v10h-10zM118 24h10v10h-10zM118 36h10v10h-10zM118 60h10v10h-10zM118 96h10v10h-10zM130 12h10v10h-10zM142 48h10v10h-10zM142 96h10v10h-10zM166 60h10v10h-10zM178 36h10v10h-10zM178 84h10v10h-10z"/><path class="d" opacity="0.66" d="M58 96h10v10h-10zM70 60h10v10h-10zM82 48h10v10h-10zM82 60h10v10h-10zM82 84h10v10h-10zM94 60h10v10h-10zM94 84h10v10h-10zM106 24h10v10h-10zM130 36h10v10h-10zM130 84h10v10h-10zM142 60h10v10h-10zM142 84h10v10h-10zM154 72h10v10h-10zM166 24h10v10h-10zM166 84h10v10h-10z"/><path class="d" opacity="1" d="M70 36h10v10h-10zM82 24h10v10h-10zM94 36h10v10h-10zM94 72h10v10h-10zM94 96h10v10h-10zM106 48h10v10h-10zM106 60h10v10h-10zM118 12h10v10h-10zM130 24h10v10h-10zM130 48h10v10h-10zM130 60h10v10h-10zM130 72h10v10h-10zM142 12h10v10h-10zM142 24h10v10h-10zM142 36h10v10h-10zM154 36h10v10h-10zM154 48h10v10h-10zM166 36h10v10h-10zM178 12h10v10h-10zM178 24h10v10h-10zM178 48h10v10h-10z"/></svg><div><h3>Decoder</h3><p>Rebuilds the counts with a zero-inflated negative binomial model, from <i>z</i> and from the bottleneck.</p></div></li>
+    </ol><figcaption class="f-cap">Schematic of the model. Equations: see the <a class="f-link" href="https://doi.org/10.1038/s42003-026-09768-8">article</a>.</figcaption></figure>
+</div></section>
+
+<section class="f-section" id="software" data-kind="code"><div class="f-wrap f-two is-even">
+  <div>
+    <h2>Installation and use</h2>
+    <p class="f-text lead-in">Python 3.9 or later; the input is an AnnData object with raw counts.</p>
+    <pre class="f-code" tabindex="0">pip install iaode</pre>
+    <pre class="f-code" tabindex="0">import iaode
+
+model = iaode.agent(adata, layer='counts', use_ode=True,
+                    i_dim=16, latent_dim=32, hidden_dim=512,
+                    encoder_type='mlp', loss_mode='zinb')
+model.fit(epochs=400, patience=25, val_every=10)
+
+adata.obsm['X_iaode'] = model.get_latent()
+adata.obs['pseudotime'] = model.get_pseudotime()</pre>
+    <dl class="gives">
+      <div><dt><code>get_latent()</code></dt><dd>position of each cell in the latent space</dd></div>
+      <div><dt><code>get_pseudotime()</code></dt><dd>time of each cell on its path, from 0 to 1</dd></div>
+      <div><dt><code>get_velocity()</code></dt><dd>direction in which each cell moves</dd></div>
+      <div><dt><code>get_iembed()</code></dt><dd>values of the bottleneck</dd></div>
+    </dl>
+    <p class="f-text lead-in"><a href="https://github.com/PeterPonyu/iAODE#quick-start">Complete examples</a> with TF-IDF and the choice of peaks are in the README. The package is on <a href="https://pypi.org/project/iaode/">PyPI</a>, the code on <a href="https://github.com/PeterPonyu/iAODE">GitHub</a>.</p>
+  </div>
+  <div id="article">
+    <h2>Article</h2>
+    <p class="cite"><a class="f-link" href="https://doi.org/10.1038/s42003-026-09768-8">iAODE for benchmarking and continuum modeling of single-cell chromatin accessibility</a><br>Zeyu Fu, Chunlin Chen, Song Wang, Junping Wang and Shilei Chen<br><i>Communications Biology</i> 9, 507 (2026), open access</p>
+    <div class="bib"><pre class="f-code" id="bib" tabindex="0">@article{Fu2026iAODE,
+  author  = {Fu, Zeyu and Chen, Chunlin and Wang, Song and Wang, Junping and Chen, Shilei},
+  title   = {iAODE for benchmarking and continuum modeling of single-cell chromatin accessibility},
+  journal = {Communications Biology},
+  volume  = {9},
+  number  = {1},
+  pages   = {507},
+  year    = {2026},
+  doi     = {10.1038/s42003-026-09768-8},
+  url     = {https://doi.org/10.1038/s42003-026-09768-8}
+}</pre><button class="f-btn is-quiet" type="button" data-copy="#bib">Copy BibTeX</button></div>
+    <ul class="links">
+      <li><a class="f-link" href="https://doi.org/10.6084/m9.figshare.31225099">Supplementary information on Figshare</a></li>
+      <li><a class="f-link" href="https://doi.org/10.5281/zenodo.18453103">Archived code on Zenodo</a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer class="f-foot"><div class="f-wrap"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/iAODE">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.18453103">doi:10.5281/zenodo.18453103</a><a href="https://github.com/PeterPonyu/iAODE/blob/main/LICENSE">MIT licence</a></div></footer>
+<script type="module" src="/iAODE/assets/start.js"></script>
+<script src="/assets/chain/chain.js" defer></script>
+</body></html>
