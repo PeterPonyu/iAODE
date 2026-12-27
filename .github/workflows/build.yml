@@ -1,0 +1,33 @@
+name: Build the data pages
+
+# A check only. The site is put together and published by pages.yml on the branch main.
+
+on:
+  push:
+    branches: [frontend]
+  pull_request:
+    branches: [frontend]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dataset browser and statistics
+        working-directory: datasetsui
+        run: npm run build
+      - name: Continuity Explorer
+        working-directory: sc-continuity-explorer
+        run: npm run build
+      - name: Look for the main files
+        run: |
+          test "$(ls -d datasetsui/out/datasets/GSE* | wc -l)" = 113
+          test "$(ls sc-continuity-explorer/out/data/runs/*.json | wc -l)" = 320
+          test -s datasetsui/out/datasets/index.html -a -s datasetsui/out/statistics/index.html -a -s sc-continuity-explorer/out/index.html

@@ -1,0 +1,12 @@
+{
+  "name": "sc-continuity-explorer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Continuity Explorer of the iAODE site: 320 simulated trajectories. Plain files, no packages.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
